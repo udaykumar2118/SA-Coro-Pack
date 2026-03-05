@@ -10,7 +10,6 @@ public class NotificationPushService {
 
     private final SimpMessagingTemplate messagingTemplate;
 
-    // 🔥 global broadcast (optional feature)
     public void pushLowStock(String message) {
         messagingTemplate.convertAndSend("/topic/low-stock", message);
     }

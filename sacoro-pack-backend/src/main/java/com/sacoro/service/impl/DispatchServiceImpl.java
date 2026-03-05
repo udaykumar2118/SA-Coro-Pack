@@ -20,9 +20,7 @@ public class DispatchServiceImpl implements DispatchService {
     private final ProductionLogRepository productionLogRepository;
     private final PurchaseOrderRepository purchaseOrderRepository;
 
-    // =========================================================
-    // ✅ DISPATCH (ERP SAFE)
-    // =========================================================
+   
     @Override
     @Transactional
     public void dispatch(Long jobCardId, CreateDispatchRequest request) {
@@ -78,9 +76,6 @@ public class DispatchServiceImpl implements DispatchService {
         purchaseOrderRepository.save(po);
     }
 
-    // =========================================================
-    // ✅ TRACEABILITY (PO → DELIVERY)
-    // =========================================================
     @Override
     @Transactional(readOnly = true)
     public TraceabilityResponse getTraceability(Long jobCardId) {

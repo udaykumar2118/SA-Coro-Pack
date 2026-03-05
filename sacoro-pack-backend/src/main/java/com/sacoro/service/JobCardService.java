@@ -14,5 +14,5 @@ public interface JobCardService {
 
     List<JobCard> getAllJobCards();
 
-    List<JobCard> getRunningJobs(); // 🔥 NEW
+    List<JobCard> getRunningJobs(); 
 }

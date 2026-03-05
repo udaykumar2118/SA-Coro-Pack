@@ -15,28 +15,28 @@ public class UserController {
 
     private final UserService userService;
 
-    // ✅ Create user → ADMIN only
+    //  Create user → ADMIN only
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public UserResponse createUser(@RequestBody CreateUserRequest request) {
         return userService.createUser(request);
     }
 
-    // ✅ Get all users → ADMIN only
+    //  Get all users → ADMIN only
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public List<UserResponse> getAllUsers() {
         return userService.getAllUsers();
     }
 
-    // ✅ Get by id → ADMIN + SUPERVISOR
+    // Get by id → ADMIN + SUPERVISOR
     @PreAuthorize("hasAnyRole('ADMIN','SUPERVISOR')")
     @GetMapping("/{id}")
     public UserResponse getUserById(@PathVariable Long id) {
         return userService.getUserById(id);
     }
 
-    // ✅ Update → ADMIN only
+    // Update → ADMIN only
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public UserResponse updateUser(
@@ -46,7 +46,7 @@ public class UserController {
         return userService.updateUser(id, request);
     }
 
-    // ✅ Delete → ADMIN only
+    //  Delete → ADMIN only
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public void deleteUser(@PathVariable Long id) {

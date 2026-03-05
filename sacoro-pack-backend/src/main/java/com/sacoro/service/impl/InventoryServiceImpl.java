@@ -27,9 +27,6 @@ public class InventoryServiceImpl implements InventoryService {
     private final UserRepository userRepository;
     private final NotificationService notificationService;
 
-    // =========================================================
-    // Logged-in user
-    // =========================================================
     private User getLoggedInUser() {
 
         String email = SecurityContextHolder.getContext()
@@ -40,16 +37,12 @@ public class InventoryServiceImpl implements InventoryService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
     }
 
-    // =========================================================
-    // BARCODE GENERATOR
-    // =========================================================
+    
     private String generateBarcode(Long id) {
         return "MAT-" + String.format("%05d", id);
     }
 
-    // =========================================================
-    // MATERIAL INWARD (GRN)
-    // =========================================================
+ 
     @Override
     @Transactional
     public InventoryResponse materialInward(MaterialInwardRequest request) {
@@ -75,24 +68,21 @@ public class InventoryServiceImpl implements InventoryService {
                                     .currentStock(BigDecimal.ZERO)
                                     .reservedStock(BigDecimal.ZERO)
                                     .minStockLevel(BigDecimal.valueOf(100))
-                                    .barcode("TEMP") // temporary
+                                    .barcode("TEMP")
                                     .build()
                     );
 
-                    // generate barcode after ID
                     newInventory.setBarcode(generateBarcode(newInventory.getId()));
 
                     return inventoryRepository.save(newInventory);
                 });
 
-        // increase stock
         inventory.setCurrentStock(
                 inventory.getCurrentStock().add(request.getQuantity())
         );
 
         inventoryRepository.save(inventory);
 
-        // low stock check
         checkLowStockAndNotify(inventory);
 
         InventoryTransaction tx = InventoryTransaction.builder()
@@ -115,9 +105,6 @@ public class InventoryServiceImpl implements InventoryService {
         return mapToResponse(inventory);
     }
 
-    // =========================================================
-    // RESERVE MATERIAL
-    // =========================================================
     @Override
     @Transactional
     public void reserveMaterial(String materialName,
@@ -153,9 +140,7 @@ public class InventoryServiceImpl implements InventoryService {
         transactionRepository.save(tx);
     }
 
-    // =========================================================
-    // CONSUME RESERVED MATERIAL
-    // =========================================================
+
     @Override
     @Transactional
     public void consumeReservedMaterial(String materialName,
@@ -200,9 +185,6 @@ public class InventoryServiceImpl implements InventoryService {
         transactionRepository.save(tx);
     }
 
-    // =========================================================
-    // INVENTORY DASHBOARD
-    // =========================================================
     @Override
     @Transactional(readOnly = true)
     public List<InventoryResponse> getInventoryDashboard() {
@@ -213,9 +195,7 @@ public class InventoryServiceImpl implements InventoryService {
                 .toList();
     }
 
-    // =========================================================
-    // LOW STOCK MATERIALS
-    // =========================================================
+   
     @Override
     @Transactional(readOnly = true)
     public List<InventoryResponse> getLowStockMaterials() {
@@ -230,9 +210,7 @@ public class InventoryServiceImpl implements InventoryService {
                 .toList();
     }
 
-    // =========================================================
-    // INVENTORY SUMMARY
-    // =========================================================
+   
     @Override
     @Transactional(readOnly = true)
     public InventorySummaryResponse getInventorySummary() {
@@ -256,9 +234,7 @@ public class InventoryServiceImpl implements InventoryService {
                 .build();
     }
 
-    // =========================================================
-    // MAPPER
-    // =========================================================
+   
     private InventoryResponse mapToResponse(Inventory inv) {
 
         BigDecimal available = inv.getAvailableStock();
@@ -280,9 +256,7 @@ public class InventoryServiceImpl implements InventoryService {
                 .build();
     }
 
-    // =========================================================
-    // LOW STOCK ALERT
-    // =========================================================
+  
     private void checkLowStockAndNotify(Inventory inventory) {
 
         if (inventory.getMinStockLevel() != null

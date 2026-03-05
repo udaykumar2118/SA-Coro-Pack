@@ -8,7 +8,6 @@ import java.util.List;
 public interface InventoryTransactionRepository
         extends JpaRepository<InventoryTransaction, Long> {
 
-    // ✅ FIXED — use inventory (entity field name)
     List<InventoryTransaction> findByInventory_Id(Long inventoryId);
 
     List<InventoryTransaction> findByReferenceTypeAndReferenceId(

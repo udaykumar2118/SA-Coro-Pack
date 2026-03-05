@@ -7,7 +7,7 @@ import lombok.Data;
 @Builder
 public class ScanResponse {
 
-private String type; // MATERIAL or JOB_CARD
+private String type; 
 private Long id;
 private String name;
 private String status;

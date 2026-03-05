@@ -16,9 +16,7 @@ public class InventoryController {
 
     private final InventoryService inventoryService;
 
-    // =====================================================
-    // ✅ GRN
-    // =====================================================
+    // GRN
     @PreAuthorize("hasAnyRole('ADMIN','INVENTORY')")
     @PostMapping("/inward")
     public ApiResponse<InventoryResponse> materialInward(
@@ -32,9 +30,7 @@ public class InventoryController {
                 .data(response)
                 .build();
     }
-    // =====================================================
-    // ✅ DASHBOARD
-    // =====================================================
+    // DASHBOARD
     @PreAuthorize("hasAnyRole('ADMIN','INVENTORY','SUPERVISOR')")
     @GetMapping("/dashboard")
     public ApiResponse<List<InventoryResponse>> dashboard() {
@@ -46,9 +42,7 @@ public class InventoryController {
                 .build();
     }
 
-    // =====================================================
-    // ✅ LOW STOCK
-    // =====================================================
+    // LOW STOCK
     @PreAuthorize("hasAnyRole('ADMIN','INVENTORY')")
     @GetMapping("/low-stock")
     public ApiResponse<List<InventoryResponse>> lowStock() {
@@ -60,9 +54,7 @@ public class InventoryController {
                 .build();
     }
 
-    // =====================================================
-    // ✅ SUMMARY
-    // =====================================================
+    // SUMMARY
     @PreAuthorize("hasAnyRole('ADMIN','INVENTORY','SUPERVISOR')")
     @GetMapping("/summary")
     public ApiResponse<InventorySummaryResponse> summary() {

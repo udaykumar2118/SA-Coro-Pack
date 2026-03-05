@@ -18,7 +18,6 @@ public class PhotoAttachment {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // PRODUCTION_LOG / QC_REPORT / JOB_CARD
     @Column(nullable = false)
     private String referenceType;
 

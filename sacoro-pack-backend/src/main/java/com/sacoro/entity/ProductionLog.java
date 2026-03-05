@@ -18,12 +18,10 @@ public class ProductionLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // ✅ Job Card
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "job_card_id", nullable = false)
     private JobCard jobCard;
 
-    // ✅ Station (NOT NULL)
     @Enumerated(EnumType.STRING)
     @Column(name = "station", nullable = false)
     private Station station;

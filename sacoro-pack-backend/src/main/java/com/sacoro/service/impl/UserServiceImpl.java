@@ -74,7 +74,6 @@ public class UserServiceImpl implements UserService {
         userRepository.deleteById(id);
     }
 
-    // ✅ mapper
     private UserResponse mapToResponse(User user) {
         return UserResponse.builder()
                 .id(user.getId())

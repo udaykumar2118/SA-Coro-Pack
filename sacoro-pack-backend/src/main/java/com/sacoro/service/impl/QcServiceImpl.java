@@ -33,7 +33,6 @@ public class QcServiceImpl implements QcService {
             throw new RuntimeException("Job is not ready for QC");
         }
 
-        // ✅ logged-in QC user
         String email = SecurityContextHolder.getContext()
                 .getAuthentication()
                 .getName();
@@ -41,7 +40,6 @@ public class QcServiceImpl implements QcService {
         User qcUser = userRepository.findByEmail(email)
                 .orElseThrow(() -> new RuntimeException("QC user not found"));
 
-        // ✅ determine status
         QcStatus qcStatus =
                 (request.getRejectedQty() != null && request.getRejectedQty() > 0)
                         ? QcStatus.FAIL
@@ -60,7 +58,6 @@ public class QcServiceImpl implements QcService {
 
         qcReportRepository.save(report);
 
-        // ✅ move to dispatch stage
         jobCard.setStatus(JobStatus.DISPATCH);
         jobCardRepository.save(jobCard);
     }

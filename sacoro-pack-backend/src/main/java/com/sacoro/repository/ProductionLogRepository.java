@@ -9,9 +9,7 @@ import java.util.List;
 
 public interface ProductionLogRepository extends JpaRepository<ProductionLog, Long> {
 
-    // =========================================================
-    // BOTTLENECK ANALYTICS
-    // =========================================================
+    
     @Query("""
         SELECT 
             p.station,
@@ -24,9 +22,6 @@ public interface ProductionLogRepository extends JpaRepository<ProductionLog, Lo
     List<Object[]> getBottleneckAnalytics();
 
 
-    // =========================================================
-    // MACHINE ANALYTICS
-    // =========================================================
     @Query("""
         SELECT 
             p.machineName,
@@ -40,9 +35,7 @@ public interface ProductionLogRepository extends JpaRepository<ProductionLog, Lo
     List<Object[]> getMachineAnalytics();
 
 
-    // =========================================================
-    // TODAY PRODUCTION
-    // =========================================================
+   
     @Query("""
         SELECT COALESCE(SUM(p.outputQty),0)
         FROM ProductionLog p
@@ -51,9 +44,7 @@ public interface ProductionLogRepository extends JpaRepository<ProductionLog, Lo
     BigDecimal getTodayProduction();
 
 
-    // =========================================================
-    // TIMELINE SUPPORT
-    // =========================================================
+   
     List<ProductionLog> findByJobCardId(Long jobCardId);
 
 }

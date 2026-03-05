@@ -23,7 +23,6 @@ public class JwtUtil {
         return Keys.hmacShaKeyFor(secret.getBytes());
     }
 
-    // ✅ Generate token
     public String generateToken(String email) {
         return Jwts.builder()
                 .setSubject(email)
@@ -33,23 +32,19 @@ public class JwtUtil {
                 .compact();
     }
 
-    // ✅ Extract username
     public String extractUsername(String token) {
         return extractClaims(token).getSubject();
     }
 
-    // ✅ Validate token
     public boolean validateToken(String token, String email) {
         String username = extractUsername(token);
         return username.equals(email) && !isTokenExpired(token);
     }
 
-    // ✅ Check expiry
     private boolean isTokenExpired(String token) {
         return extractClaims(token).getExpiration().before(new Date());
     }
 
-    // ✅ Extract claims
     private Claims extractClaims(String token) {
         return Jwts.parserBuilder()
                 .setSigningKey(getSigningKey())

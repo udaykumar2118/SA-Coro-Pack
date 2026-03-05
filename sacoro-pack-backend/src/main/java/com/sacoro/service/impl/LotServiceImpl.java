@@ -19,9 +19,6 @@ public class LotServiceImpl implements LotService {
     private final JobCardRepository jobCardRepository;
     private final ProductionLogRepository productionLogRepository;
 
-    // =====================================================
-    // ✅ CREATE LOT (GRN SCAN)
-    // =====================================================
     @Override
     @Transactional
     public void createLot(Long inventoryId, String lotNumber, BigDecimal qty) {
@@ -47,9 +44,6 @@ public class LotServiceImpl implements LotService {
         lotRepository.save(lot);
     }
 
-    // =====================================================
-    // ✅ LOT CONSUMPTION (TRACEABILITY CORE)
-    // =====================================================
     @Override
     @Transactional
     public void consumeFromLot(Long inventoryId,

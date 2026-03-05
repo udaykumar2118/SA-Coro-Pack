@@ -25,9 +25,6 @@ public class NotificationServiceImpl implements NotificationService {
     private final UserRepository userRepository;
     private final SimpMessagingTemplate messagingTemplate;
 
-    // =========================================================
-    // 🔔 LOW STOCK ALERT
-    // =========================================================
     @Override
     @Transactional
     public void notifyLowStock(String materialName) {
@@ -53,7 +50,6 @@ public class NotificationServiceImpl implements NotificationService {
 
             Notification saved = notificationRepository.save(notification);
 
-            // 🔥 Real-time push
             messagingTemplate.convertAndSend(
                     "/topic/notifications/" + user.getId(),
                     mapToResponse(saved)
@@ -63,9 +59,7 @@ public class NotificationServiceImpl implements NotificationService {
         log.info("Low stock notification sent for material: {}", materialName);
     }
 
-    // =========================================================
-    // 📥 MY NOTIFICATIONS (FIXED — DTO)
-    // =========================================================
+
     @Override
     @Transactional(readOnly = true)
     public List<NotificationResponse> myNotifications() {
@@ -84,9 +78,6 @@ public class NotificationServiceImpl implements NotificationService {
                 .toList();
     }
 
-    // =========================================================
-    // 🔢 UNREAD COUNT
-    // =========================================================
     @Override
     @Transactional(readOnly = true)
     public long unreadCount() {
@@ -102,9 +93,6 @@ public class NotificationServiceImpl implements NotificationService {
                 .countByUser_IdAndReadFlagFalse(user.getId());
     }
 
-    // =========================================================
-    // ✅ MARK AS READ
-    // =========================================================
     @Override
     @Transactional
     public void markAsRead(Long notificationId) {
@@ -116,9 +104,6 @@ public class NotificationServiceImpl implements NotificationService {
         notificationRepository.save(n);
     }
 
-    // =========================================================
-    // 🔥 ENTITY → DTO
-    // =========================================================
     private NotificationResponse mapToResponse(Notification n) {
 
         return NotificationResponse.builder()

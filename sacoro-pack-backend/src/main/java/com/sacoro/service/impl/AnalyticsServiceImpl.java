@@ -16,9 +16,7 @@ public class AnalyticsServiceImpl implements AnalyticsService {
 
     private final ProductionLogRepository productionLogRepository;
 
-    // =========================================================
-    // BOTTLENECK ANALYTICS
-    // =========================================================
+   
     @Override
     public List<BottleneckResponse> getBottleneckAnalytics() {
 
@@ -43,9 +41,7 @@ public class AnalyticsServiceImpl implements AnalyticsService {
         }).toList();
     }
 
-    // =========================================================
-    // MACHINE UTILIZATION ANALYTICS
-    // =========================================================
+
     @Override
     public List<MachineAnalyticsResponse> getMachineAnalytics() {
 

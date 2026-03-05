@@ -13,6 +13,5 @@ public interface ProductionLogService {
 
     List<ScrapAnalyticsResponse> getScrapAnalytics();
 
-    // ⭐⭐⭐ ADD THIS
     ScanResponse scanBarcode(String barcode);
 }

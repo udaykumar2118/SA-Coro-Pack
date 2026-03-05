@@ -18,12 +18,10 @@ public class QcReport {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // 🔥 Job card reference
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "job_card_id", nullable = false)
     private JobCard jobCard;
 
-    // 🔥 QC USER (NEW — IMPORTANT)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "qc_user_id", nullable = false)
     private User qcUser;
@@ -43,7 +41,6 @@ public class QcReport {
 
     private String remarks;
 
-    // 🔥 NEW FIELD
     @Column(name = "inspected_at")
     private LocalDateTime inspectedAt;
 

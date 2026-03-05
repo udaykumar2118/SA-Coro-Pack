@@ -7,6 +7,5 @@ public interface DispatchService {
 
     void dispatch(Long jobCardId, CreateDispatchRequest request);
 
-    // 🔥 NEW — traceability API
     TraceabilityResponse getTraceability(Long jobCardId);
 }

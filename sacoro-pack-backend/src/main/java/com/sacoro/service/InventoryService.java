@@ -27,10 +27,8 @@ public interface InventoryService {
             Long referenceId
     );
 
-    // ✅ FIXED — now returns response
     InventoryResponse materialInward(MaterialInwardRequest request);
 
-    // 🔥 STEP-4 APIs
     List<InventoryResponse> getInventoryDashboard();
 
     List<InventoryResponse> getLowStockMaterials();

@@ -13,6 +13,5 @@ public interface DispatchRepository extends JpaRepository<Dispatch, Long> {
 
     List<Dispatch> findByJobCard_Id(Long jobCardId);
 
-    // 🔥 NEW — required for traceability
     Optional<Dispatch> findTopByJobCard_IdOrderByCreatedAtDesc(Long jobCardId);
 }

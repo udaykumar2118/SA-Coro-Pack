@@ -17,7 +17,7 @@ public class JobCardController {
 
     private final JobCardService jobCardService;
 
-    // ✅ Start production
+    // Start production
     @PreAuthorize("hasAnyRole('ADMIN','SUPERVISOR')")
     @PostMapping("/{id}/start")
     public ApiResponse<Void> startProduction(@PathVariable Long id) {
@@ -31,7 +31,7 @@ public class JobCardController {
                 .build();
     }
 
- // ✅ GET ALL JOB CARDS
+ // GET ALL JOB CARDS
     @PreAuthorize("hasAnyRole('ADMIN','SUPERVISOR','OPERATOR','QC','DISPATCH')")
     @GetMapping
     public ApiResponse<List<JobCard>> getAllJobCards() {

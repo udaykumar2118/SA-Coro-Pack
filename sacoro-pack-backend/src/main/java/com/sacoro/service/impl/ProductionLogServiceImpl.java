@@ -33,9 +33,7 @@ public class ProductionLogServiceImpl implements ProductionLogService {
     private final UserRepository userRepository;
     private final NotificationService notificationService; // ⭐ REQUIRED
     private final InventoryRepository inventoryRepository;
-    // =========================================================
-    // ✅ LOG PRODUCTION
-    // =========================================================
+   
     @Override
     @Transactional
     public void logProduction(Long jobCardId, ProductionLogRequest request) {
@@ -92,16 +90,11 @@ public class ProductionLogServiceImpl implements ProductionLogService {
 
         productionLogRepository.save(log);
 
-        // ✅ move workflow
         moveJobToNextStation(jobCard, request.getStation());
 
-        // 🔥 VERY IMPORTANT — delay detection
         checkDelay(jobCard);
     }
 
-    // =========================================================
-    // 🔥 WORKFLOW AUTOMATION
-    // =========================================================
     private void moveJobToNextStation(JobCard jobCard, Station station) {
 
         switch (station) {
@@ -114,9 +107,7 @@ public class ProductionLogServiceImpl implements ProductionLogService {
         jobCardRepository.save(jobCard);
     }
 
-    // =========================================================
-    // 🚨 DELAY ALERT ENGINE (CLIENT REQUIREMENT)
-    // =========================================================
+    
     private void checkDelay(JobCard jobCard) {
 
         if (jobCard.getUpdatedAt() == null) return;
@@ -126,7 +117,6 @@ public class ProductionLogServiceImpl implements ProductionLogService {
                 LocalDateTime.now()
         ).toMinutes();
 
-        // threshold configurable later
         if (minutes > 120) {
             notificationService.notifyLowStock(
                     "Job " + jobCard.getJobCardNo() + " delayed > 120 minutes"
@@ -134,9 +124,7 @@ public class ProductionLogServiceImpl implements ProductionLogService {
         }
     }
 
-    // =========================================================
-    // 📊 BOTTLENECK ANALYTICS
-    // =========================================================
+   
     @Override
     @Transactional(readOnly = true)
     public List<BottleneckResponse> getBottleneckAnalysis() {
@@ -182,9 +170,7 @@ public class ProductionLogServiceImpl implements ProductionLogService {
         return responses;
     }
 
-    // =========================================================
-    // 📊 GANTT TIMELINE
-    // =========================================================
+   
     @Override
     @Transactional(readOnly = true)
     public List<ProductionTimelineResponse> getTimeline(Long jobCardId) {
@@ -210,9 +196,7 @@ public class ProductionLogServiceImpl implements ProductionLogService {
                 .toList();
     }
 
-    // =========================================================
-    // 📊 SCRAP ANALYTICS
-    // =========================================================
+   
     @Override
     @Transactional(readOnly = true)
     public List<ScrapAnalyticsResponse> getScrapAnalytics() {
@@ -251,7 +235,6 @@ public class ProductionLogServiceImpl implements ProductionLogService {
             throw new RuntimeException("Barcode is required");
         }
 
-        // 🔍 check inventory
         var invOpt = inventoryRepository.findByBarcode(barcode);
 
         if (invOpt.isPresent()) {
@@ -265,7 +248,6 @@ public class ProductionLogServiceImpl implements ProductionLogService {
                     .build();
         }
 
-        // 🔍 check job card
         var jobOpt = jobCardRepository.findByBarcode(barcode);
 
         if (jobOpt.isPresent()) {
