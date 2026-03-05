@@ -1,0 +1,16 @@
+# Backend
+sacoro-pack-backend/target/
+sacoro-pack-backend/uploads/
+
+# Frontend
+sacoro-pack-frontend/node_modules/
+sacoro-pack-frontend/dist/
+
+# IDE
+.vscode/
+.metadata/
+.settings/
+.idea/
+
+# Logs
+*.log
